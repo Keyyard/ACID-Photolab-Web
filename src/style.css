@@ -122,3 +122,11 @@ h2 { font-size: clamp(44px, 6.4vw, 96px); }
 .static-nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(16px, 4vw, 44px); }
 
 @media (prefers-reduced-motion: reduce) { body::after, .tape .run { animation: none; } }
+
+/* social links: Instagram and TikTok */
+.social { display: flex; gap: 10px; }
+.social a { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid var(--ink); color: var(--ink); transition: .15s; pointer-events: auto; }
+.social a:hover { background: var(--acid); border-color: var(--acid); color: #000; }
+.social svg { width: 17px; height: 17px; }
+.navr { display: flex; align-items: center; gap: 10px; }
+@media (max-aspect-ratio: 4/5) { .nav .social a { width: 30px; height: 30px; } .nav .social svg { width: 15px; height: 15px; } }
