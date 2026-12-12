@@ -33,10 +33,35 @@ const camera = new THREE.PerspectiveCamera(30, 1, 1, 160);
 camera.position.set(0, 0, 48);
 
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-8, 10, 14); scene.add(key);
-const rim = new THREE.DirectionalLight(0xc8ff2e, 2.2); rim.position.set(10, -4, -10); scene.add(rim);
+const rim = new THREE.DirectionalLight(0xc8ff2e, 3.0); rim.position.set(10, -4, -10); scene.add(rim);
 
 const rig = new THREE.Group();        // everything the scroll moves
 scene.add(rig);
+
+// Acid halftone sun behind the phone: solid in the middle, breaking into dots toward the edge.
+const sun = new THREE.Mesh(
+  new THREE.PlaneGeometry(25, 25),
+  new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: false,
+    uniforms: { uT: { value: 0 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader: `
+      varying vec2 vUv; uniform float uT;
+      void main(){
+        vec2 p = (vUv - 0.5) * 2.0;
+        float r = length(p);
+        float a = 0.42 + uT;
+        vec2 q = mat2(cos(a), -sin(a), sin(a), cos(a)) * p * 21.0;
+        float d = length(fract(q) - 0.5);
+        float rad = 0.78 * (1.0 - smoothstep(0.10, 0.92, r));
+        float m = 1.0 - smoothstep(rad - 0.035, rad + 0.035, d);
+        gl_FragColor = vec4(vec3(0.784, 1.0, 0.18), m);
+        #include <colorspace_fragment>
+      }`,
+  })
+);
+sun.renderOrder = -1;
+scene.add(sun);
 
 // --- screen textures -------------------------------------------------------------------------
 const blank = new THREE.DataTexture(new Uint8Array([11, 11, 10, 255]), 1, 1);
@@ -170,6 +195,9 @@ function render(time = 0) {
 
   rig.position.set(px, py + float, 0);
   rig.scale.setScalar(sc);
+  sun.position.set(px, py, -4);
+  sun.scale.setScalar(base * Math.min(state.s, 1.1));
+  sun.material.uniforms.uT.value = reduce ? 0 : time / 1000 * 0.03;
   rig.rotation.set(state.rx + mouse.y * 0.06, state.ry + mouse.x * 0.10, state.rz);
   setScreen();
   renderer.render(scene, camera);
