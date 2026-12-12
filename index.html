@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Acid Photolab — rage-poster editor for iPhone</title>
+  <meta name="description" content="Cut, threshold, halftone, dither, photocopy and glitch. Make acid, xerox and bitmap posters on your iPhone.">
+  <meta name="theme-color" content="#0b0b0a">
+  <meta property="og:title" content="Acid Photolab">
+  <meta property="og:description" content="The poster editor for the rage-video look. iPhone only.">
+  <meta property="og:image" content="/logo.png">
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="loader" aria-hidden="true"><span>ACID PHOTOLAB</span></div>
+
+  <header class="nav">
+    <a class="word" href="/"><b>ACID</b> PHOTOLAB</a>
+    <a class="pill" href="mailto:contact@keyyard.xyz?subject=Acid%20Photolab%20waitlist">GET NOTIFIED</a>
+  </header>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- Text layer. The phone behind it is driven by scroll position. -->
+  <div class="copies">
+    <section class="copy c0 left">
+      <h1><span class="g">ACID</span><br>PHOTOLAB</h1>
+      <p>The poster editor for the rage-video look. Cut it out, crush it to black and white, photocopy it to death. All on your iPhone.</p>
+      <p class="tag">COMING TO THE APP STORE</p>
+    </section>
+    <section class="copy c1 right">
+      <h2>CUT IT OUT.</h2>
+      <p>Draw around anything, paint a mask, or let the phone find the subject. Every cut becomes its own layer you can style on its own.</p>
+    </section>
+    <section class="copy c2 left">
+      <h2>STACK THE <span class="g">ACID.</span></h2>
+      <p>Threshold, halftone, dither, bitmap, xerox grunge, glitch. Then blur, curves and distort on top.</p>
+    </section>
+    <section class="copy c3 right">
+      <h2>TEXTURE<br>EVERYTHING.</h2>
+      <p>Dust, grain, paper, scanner streaks. Each one lands as a new layer with its own blend and intensity.</p>
+    </section>
+    <section class="copy c4 left">
+      <h2>EXPORT IT BIG.</h2>
+      <p>Free exports are 1080 px wide with a small mark. Pro goes up to A3 at 300 dpi, no mark, transparent background.</p>
+    </section>
+    <section class="copy c5 bottom">
+      <h2>FREE TO START.</h2>
+      <p>The four core recipes are free forever. Pro unlocks everything.</p>
+      <p class="tag">$1.99 / MONTH · $9.99 / YEAR · $19.99 ONCE</p>
+      <a class="pill big" href="mailto:contact@keyyard.xyz?subject=Acid%20Photolab%20waitlist">GET NOTIFIED AT LAUNCH</a>
+    </section>
+  </div>
+
+  <main id="story" aria-label="Acid Photolab tour"></main>
+
+  <footer class="foot">
+    <div class="row">
+      <a class="word" href="/"><b>ACID</b> PHOTOLAB</a>
+      <nav>
+        <a href="/privacy/">PRIVACY</a>
+        <a href="/terms/">TERMS</a>
+        <a href="/support/">SUPPORT</a>
+        <a href="mailto:contact@keyyard.xyz">CONTACT</a>
+      </nav>
+    </div>
+    <p class="small">Acid Photolab is made by Keyyard Hieu, Hanoi, Vietnam. iPhone and App Store are trademarks of Apple Inc.<br>
+    3D iPhone model: "iPhone 16 - Free" by Wes (sketchfab.com/wimell), Sketchfab Standard licence.</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
