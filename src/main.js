@@ -125,7 +125,7 @@ const BEATS = [
   { nx:  0.46, ny: -0.22, pny: -0.30, s: 1.65, ry: -0.28, rx: -0.10, rz:  0.03, screen: 2 },
   { nx: -0.50, ny:  0.00, pny: -0.27, s: 1.05, ry: Math.PI * 2 + 0.35, rx: 0.00, rz: 0.06, screen: 3 },
   { nx:  0.50, ny:  0.00, pny: -0.27, s: 1.05, ry: Math.PI * 2 - 0.30, rx: 0.06, rz: -0.10, screen: 4 },
-  { nx:  0.00, ny:  0.42, pny:  0.24, s: 0.50, ry: Math.PI * 4, rx: 0.00, rz: 0.00, screen: 0 },
+  { nx:  0.00, ny:  0.48, pny:  0.24, s: 0.48, ry: Math.PI * 4, rx: 0.00, rz: 0.00, screen: 0 },
 ];
 
 const state = { ...BEATS[0] };
