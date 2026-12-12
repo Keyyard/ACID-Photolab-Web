@@ -44,7 +44,7 @@ home, cut, effects, texture, export.
 
 ## Deploy on Cloudflare Pages
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → connect this GitHub repo.
-2. Root directory `landing`, build command `npm run build`, output directory `dist`, Node 22.
+2. If the repo is this `landing` folder on its own (the web repo): root directory `/`. If it is the whole project: root directory `landing`. Build command `npm run build`, output directory `dist`. Node 22 comes from `.node-version`.
 3. Add the custom domain (suggested: `acidphotolab.keyyard.xyz`; a path such as keyyard.xyz/acid-photolab would be served by the Vercel site, not here).
 4. Once live, the privacy URL for App Store Connect is `https://<domain>/privacy/` and the app's `Links.swift` must point at it.
 
