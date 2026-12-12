@@ -125,11 +125,17 @@ const BEATS = [
   { nx:  0.46, ny: -0.22, pny: -0.30, s: 1.65, ry: -0.28, rx: -0.10, rz:  0.03, screen: 2 },
   { nx: -0.50, ny:  0.00, pny: -0.27, s: 1.05, ry: Math.PI * 2 + 0.35, rx: 0.00, rz: 0.06, screen: 3 },
   { nx:  0.50, ny:  0.00, pny: -0.27, s: 1.05, ry: Math.PI * 2 - 0.30, rx: 0.06, rz: -0.10, screen: 4 },
-  { nx:  0.00, ny:  0.30, pny:  0.16, s: 0.55, ry: Math.PI * 4, rx: 0.00, rz: 0.00, screen: 0 },
+  { nx:  0.00, ny:  0.42, pny:  0.24, s: 0.50, ry: Math.PI * 4, rx: 0.00, rz: 0.00, screen: 0 },
 ];
 
 const state = { ...BEATS[0] };
 const copies = [...document.querySelectorAll('.copy')];
+const bar = document.querySelector('.endbar');
+
+// Keep the last section clear of the bar: CSS reads --endbar-h.
+function measureBar() { document.documentElement.style.setProperty('--endbar-h', bar.offsetHeight + 'px'); }
+measureBar();
+window.addEventListener('resize', measureBar);
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tl = gsap.timeline({
@@ -139,6 +145,7 @@ const tl = gsap.timeline({
 
 gsap.set(copies, { autoAlpha: 0 });
 gsap.set(copies[0], { autoAlpha: 1 });
+gsap.set(bar, { autoAlpha: 0 });
 BEATS.forEach((b, i) => {
   if (i > 0) {
     const t = tl.duration();
@@ -146,6 +153,7 @@ BEATS.forEach((b, i) => {
     tl.to(state, { nx: b.nx, ny: b.ny, pny: b.pny, s: b.s, ry: b.ry, rx: b.rx, rz: b.rz, duration: 1.2 }, t);
     tl.to(state, { screen: b.screen, duration: 1.2, ease: 'power3.inOut' }, t);
     tl.fromTo(copies[i], { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power1.out' }, t + 0.8);
+    if (i === BEATS.length - 1) tl.fromTo(bar, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: 'power1.out' }, t + 0.8);   // end bar fades in with the last section
   }
   tl.to({}, { duration: 0.9 });      // hold so the text can be read
 });

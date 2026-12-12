@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  {{hreflang}}
+  <meta name="theme-color" content="#0b0b0a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Acid Photolab">
+  <meta property="og:locale" content="{{og_locale}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="https://acidphotolab.keyyard.xyz/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/icon-64.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="preload" href="/fonts/BarlowCondensed-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Acid Photolab","operatingSystem":"iOS 17 or later","applicationCategory":"MultimediaApplication","description":"Poster editor for iPhone with cut-outs, halftone, dither, threshold and photocopy effects, textures and text.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Keyyard Hieu","url":"https://keyyard.xyz"}}
+  </script>
+</head>
+<body>
+  <div id="loader" aria-hidden="true"><span>ACID PHOTOLAB</span></div>
+
+  <header class="nav">
+    <a class="word" href="{{home}}"><b>ACID</b> PHOTOLAB</a>
+    <a class="pill" href="mailto:contact@keyyard.xyz?subject=Acid%20Photolab%20launch">{{nav_cta}}</a>
+  </header>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- Text layer. The phone behind it is driven by scroll position. -->
+  <div class="copies">
+    <section class="copy c0 left">
+      <p class="eyebrow">{{hero_eyebrow}}</p>
+      <h1><span class="g">Acid</span><br>Photolab</h1>
+      <p>{{hero_body}}</p>
+      <p class="tag">{{hero_tag}}</p>
+    </section>
+    <section class="copy c1 right">
+      <h2>{{s1_title}}</h2>
+      <p>{{s1_body}}</p>
+    </section>
+    <section class="copy c2 left">
+      <h2>{{s2_title}}</h2>
+      <p>{{s2_body}}</p>
+    </section>
+    <section class="copy c3 right">
+      <h2>{{s3_title}}</h2>
+      <p>{{s3_body}}</p>
+    </section>
+    <section class="copy c4 left">
+      <h2>{{s4_title}}</h2>
+      <p>{{s4_body}}</p>
+    </section>
+    <section class="copy c5 bottom">
+      <h2>{{s5_title}}</h2>
+      <p>{{s5_body}}</p>
+      <a class="pill big" href="mailto:contact@keyyard.xyz?subject=Acid%20Photolab%20launch">{{s5_cta}}</a>
+    </section>
+  </div>
+
+  <!-- Replaces the old scrolling footer. Fixed, and faded in with the last section. -->
+  <div class="endbar">
+    <div class="row">
+      <nav class="links">
+        <a href="/privacy/">{{foot_privacy}}</a>
+        <a href="/terms/">{{foot_terms}}</a>
+        <a href="/support/">{{foot_support}}</a>
+        <a href="mailto:contact@keyyard.xyz">{{foot_contact}}</a>
+      </nav>
+      {{switcher}}
+    </div>
+    {{legal_note_html}}
+    <p class="small">{{foot_credits}}</p>
+  </div>
+
+  <div class="tape" aria-hidden="true"><div class="run">
+    <span>HALFTONE ✶ DITHER ✶ THRESHOLD ✶ XEROX ✶ BITMAP ✶ GLITCH ✶ RISO ✶ DUOTONE ✶ GRAIN ✶ </span><span>HALFTONE ✶ DITHER ✶ THRESHOLD ✶ XEROX ✶ BITMAP ✶ GLITCH ✶ RISO ✶ DUOTONE ✶ GRAIN ✶ </span>
+  </div></div>
+
+  <noscript><p style="position:relative;z-index:60;padding:120px 24px;max-width:640px">{{noscript}}</p></noscript>
+
+  <main id="story" aria-label="Acid Photolab"></main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

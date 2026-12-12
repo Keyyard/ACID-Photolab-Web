@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://acidphotolab.keyyard.xyz/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/vi/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/de/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/es/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/fr/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/it/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/pt/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/nl/</loc></url>
+  <url><loc>https://acidphotolab.keyyard.xyz/pl/</loc></url>
   <url><loc>https://acidphotolab.keyyard.xyz/privacy/</loc></url>
   <url><loc>https://acidphotolab.keyyard.xyz/terms/</loc></url>
   <url><loc>https://acidphotolab.keyyard.xyz/support/</loc></url>
