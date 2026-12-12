@@ -8,11 +8,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Pictures only. Nothing on this page contains the app's effect code, so there is nothing to copy.
 const SCREENS = [
-  '/screens/01-home.png',
-  '/screens/02-cut.png',
-  '/screens/03-effects.png',
-  '/screens/04-texture.png',
-  '/screens/05-export.png',
+  '/screens/01-home.jpg',
+  '/screens/02-cut.jpg',
+  '/screens/03-effects.jpg',
+  '/screens/04-texture.jpg',
+  '/screens/05-export.jpg',
 ];
 
 // Model size (from the glTF): 7.27 wide, 14.74 tall, front glass at z = 0.39 before the +0.17 centring shift.
@@ -60,8 +60,11 @@ const sun = new THREE.Mesh(
       }`,
   })
 );
-sun.renderOrder = -1;
-scene.add(sun);
+// The sun lives in its own scene and is drawn first, then the depth buffer is cleared, so the
+// phone always sits on top of it, even while it spins through the sun's plane.
+const bgScene = new THREE.Scene();
+bgScene.add(sun);
+renderer.autoClear = false;
 
 // --- screen textures -------------------------------------------------------------------------
 const blank = new THREE.DataTexture(new Uint8Array([11, 11, 10, 255]), 1, 1);
@@ -208,6 +211,9 @@ function render(time = 0) {
   sun.material.uniforms.uT.value = reduce ? 0 : time / 1000 * 0.03;
   rig.rotation.set(state.rx + mouse.y * 0.06, state.ry + mouse.x * 0.10, state.rz);
   setScreen();
+  renderer.clear();
+  renderer.render(bgScene, camera);
+  renderer.clearDepth();
   renderer.render(scene, camera);
 }
 

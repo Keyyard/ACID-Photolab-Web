@@ -60,6 +60,7 @@ h1, h2 { font: 800 clamp(54px, 8.6vw, 128px)/.86 "Barlow Cond"; letter-spacing: 
 /* the brand name must never break inside a word: PHOTOLAB at 128px is wider than the 460px copy column */
 h1 { white-space: nowrap; overflow-wrap: normal; hyphens: manual; }
 .c0 { max-width: min(640px, 48vw); }
+.c0 p { max-width: min(460px, 34vw); }
 h2 { font-size: clamp(44px, 6.4vw, 96px); }
 .left   { left: clamp(20px, 6vw, 96px);  top: 50%; transform: translateY(-50%); }
 .right  { right: clamp(20px, 6vw, 96px); top: 50%; transform: translateY(-50%); }
