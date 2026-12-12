@@ -57,6 +57,9 @@ h1, h2 { text-shadow: 0 0 22px rgba(11,11,10,.85); }
 .tape .run { display: inline-block; animation: tape 26s linear infinite; }
 @keyframes tape { to { transform: translateX(-50%); } }
 h1, h2 { font: 800 clamp(54px, 8.6vw, 128px)/.86 "Barlow Cond"; letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+/* the brand name must never break inside a word: PHOTOLAB at 128px is wider than the 460px copy column */
+h1 { white-space: nowrap; overflow-wrap: normal; hyphens: manual; }
+.c0 { max-width: min(640px, 48vw); }
 h2 { font-size: clamp(44px, 6.4vw, 96px); }
 .left   { left: clamp(20px, 6vw, 96px);  top: 50%; transform: translateY(-50%); }
 .right  { right: clamp(20px, 6vw, 96px); top: 50%; transform: translateY(-50%); }
@@ -87,6 +90,12 @@ h2 { font-size: clamp(44px, 6.4vw, 96px); }
 .endbar .links a:hover { color: var(--acid); }
 .endbar .small { margin-top: 6px; max-width: none; font-size: 10.5px; line-height: 1.5; }
 .endbar .small.note { color: var(--dim); margin-top: 4px; }
+
+/* wide screens: let the last headline stay on one line in long languages */
+@media (min-aspect-ratio: 4/5) {
+  .bottom { width: max-content; max-width: min(1100px, 92vw); }
+  .bottom p { max-width: 640px; margin-left: auto; margin-right: auto; }
+}
 
 /* phone-shaped screens: text on top, phone lower */
 @media (max-aspect-ratio: 4/5) {
